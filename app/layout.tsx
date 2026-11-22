@@ -27,21 +27,21 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.khurshedkhan.dev'),
-  title: 'Khurshed Khan | Senior FinTech Frontend & Full-Stack Developer Dubai',
-  description: 'Senior frontend and full-stack developer in Dubai specialising in scalable fintech platforms, real-time dashboards, secure AI integrations and accessible multilingual digital products.',
+  title: 'Khurshed Khan | Senior Frontend Developer & Full-Stack Engineer',
+  description: 'Senior Frontend and Full-Stack Developer in Dubai with 9+ years of experience in React, Next.js, Angular, TypeScript, FinTech platforms and AI integration.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'profile',
     url: 'https://www.khurshedkhan.dev/',
-    title: 'Khurshed Khan | Senior FinTech Frontend & Full-Stack Developer Dubai',
-    description: 'Senior frontend and full-stack developer in Dubai specialising in scalable fintech platforms, real-time dashboards, secure AI integrations and accessible multilingual digital products.',
+    title: 'Khurshed Khan | Senior Frontend Developer & Full-Stack Engineer',
+    description: 'Senior Frontend and Full-Stack Developer in Dubai with 9+ years of experience in React, Next.js, Angular, TypeScript, FinTech platforms and AI integration.',
     siteName: 'Khurshed Khan Portfolio',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Khurshed Khan — Senior Frontend and Full-Stack Developer' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Khurshed Khan | Senior FinTech Frontend & Full-Stack Developer Dubai',
-    description: 'Senior frontend and full-stack developer in Dubai specialising in scalable fintech platforms, real-time dashboards, secure AI integrations and accessible multilingual digital products.',
+    title: 'Khurshed Khan | Senior Frontend Developer & Full-Stack Engineer',
+    description: 'Senior Frontend and Full-Stack Developer in Dubai with 9+ years of experience in React, Next.js, Angular, TypeScript, FinTech platforms and AI integration.',
     images: ['/og-image.png'],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },

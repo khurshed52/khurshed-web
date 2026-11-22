@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Khurshed Khan',
   location: 'Dubai, UAE',
-  role: 'Senior Frontend Developer',
+  role: 'Senior Frontend & Full-Stack Developer | AI Integration',
   experience: '9+ years',
   passion: 'Building delightful digital products',
   intro:
@@ -15,7 +15,7 @@ export const projects = [
   {
     name: 'TradePro AI Trading Platform',
     description:
-      'An AI-powered financial platform combining secure customer onboarding, KYC verification, multi-currency wallets, payments, live market experiences, portfolio management and controlled AI assistance.',
+      'An AI-powered financial platform combining secure customer onboarding, KYC verification, multi-currency wallets, payments, live market experiences, portfolio management and controlled AI assistance. Implemented Retrieval-Augmented Generation (RAG) using PostgreSQL/pgvector, document embeddings and hybrid search to ground AI responses in approved TradePro knowledge documents, with source citations.',
 
     stack: [
       'Next.js',
@@ -28,6 +28,9 @@ export const projects = [
       'Veriff',
       'Gemini API',
       'Secure Function Calling',
+      'RAG',
+      'pgvector',
+      'Hybrid Search',
     ],
 
     image: '/projects/tradepro.png',
@@ -64,7 +67,7 @@ export const projects = [
     name: 'CPT Markets Website',
 
     description:
-      'Developed and maintained CPT Markets’ multilingual global trading website, delivering responsive market content, localized customer journeys and consistent performance across regional audiences.',
+      'Developed and maintained CPT Markets’ multilingual global trading website, delivering responsive market content, localised customer journeys and consistent performance across regional audiences.',
 
     stack: ['Vue.js', 'Nuxt.js', 'Figma', 'Pinia'],
 
@@ -95,7 +98,7 @@ export const experience = [
       'Lead frontend architecture and development using React, Next.js and TypeScript.',
       'Architected a library of 20+ reusable components, significantly reducing feature-development time.',
       'Built real-time trading dashboards handling high-frequency WebSocket market updates with minimal latency.',
-      'Reduced page-load time by 40% through code splitting, lazy loading and bundle optimization.',
+      'Reduced page-load time by 40% through code splitting, lazy loading and bundle optimisation.',
       'Own frontend technical decisions, code-review standards and architecture reviews across a team of 3–5 developers.',
       'Partner with product and backend teams to ship features using REST APIs and WebSocket services.',
     ],

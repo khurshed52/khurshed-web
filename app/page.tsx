@@ -6,10 +6,10 @@ export default function Page() {
     '@type': 'Person',
     name: 'Khurshed Khan',
     url: 'https://www.khurshedkhan.dev/',
-    jobTitle: 'Senior Frontend and Full-Stack Developer',
+    jobTitle: 'Senior Frontend & Full-Stack Developer | AI Integration',
     address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
     sameAs: ['https://www.linkedin.com/in/khurshedkhandev', 'https://github.com/khurshed52/'],
-    knowsAbout: ['React.js', 'Next.js', 'Angular', 'TypeScript', 'Node.js', 'FinTech', 'WebSockets', 'Accessible web applications'],
+    knowsAbout: ['React.js', 'Next.js', 'Angular', 'TypeScript', 'Node.js', 'FinTech', 'AI Integration', 'Google Gemini API', 'RAG', 'PostgreSQL/pgvector', 'WebSockets', 'Accessible web applications'],
   }
   const website = {
     '@context': 'https://schema.org',

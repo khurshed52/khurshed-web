@@ -47,7 +47,7 @@ export const UNVERIFIED_SKILLS = [
 export const resumeData = {
   profile: {
     name: 'Khurshed Khan',
-    role: 'Senior Frontend Developer | Full-Stack Developer',
+    role: 'Senior Frontend & Full-Stack Developer | AI Integration',
     location: 'Dubai, UAE',
     relocation: 'Open to Relocate to India',
     phone: '+971 559553204',
@@ -67,14 +67,14 @@ export const resumeData = {
   },
 
   summary:
-    'Senior Frontend and Full-Stack Developer with 9+ years of experience delivering scalable FinTech, Forex/CFD, enterprise and UAE government applications. Specialised in React, Next.js, Angular and TypeScript, with full-stack experience across Node.js, PostgreSQL, real-time WebSocket systems and secure financial workflows. Experienced in technical leadership, multilingual Arabic RTL applications, WCAG 2.1 AA and UAE TDRA-aligned delivery, and secure Google Gemini function calling.',
+    'Senior Frontend Developer and Full-Stack Developer with 9+ years of experience delivering scalable FinTech, Forex/CFD, enterprise and UAE government applications, specialising in React, Next.js, Angular and TypeScript. Full-stack experience across Node.js, PostgreSQL, real-time WebSocket systems and secure financial workflows. Hands-on experience integrating LLMs with secure Google Gemini function calling and RAG (PostgreSQL/pgvector), and currently building AI agents. Experienced in technical leadership, multilingual Arabic RTL applications, and WCAG 2.1 AA and UAE TDRA-aligned delivery.',
 
   skillGroups: [
     {
       title: 'Frontend Technologies',
       skills: [
-        'React.js',
-        'Next.js',
+        'React.js (ReactJS)',
+        'Next.js (NextJS)',
         'Angular 19',
         'TypeScript',
         'JavaScript (ES6+)',
@@ -126,13 +126,19 @@ export const resumeData = {
     },
     {
       title: 'AI Integration',
-      skills: ['Google Gemini API', 'LLM Integration', 'Function Calling', 'RAG, PostgreSQL/pgvector'],
+      skills: [
+        'Google Gemini API',
+        'LLM Integration',
+        'Function Calling',
+        'RAG',
+        'PostgreSQL/pgvector',
+      ],
     },
     {
       title: 'Quality, Performance & Security',
       skills: [
         'Playwright',
-        'performance optimisation',
+        'front-end performance optimisation',
         'responsive design',
         'cross-browser testing',
         'WCAG 2.1 AA',
@@ -298,8 +304,8 @@ export const resumeData = {
         technologies: ['REST APIs', 'Live Market Data APIs', 'Veriff (KYC)', 'Stripe', 'Currency Exchange APIs'],
       },
       {
-        label: 'AI & Function Calling',
-        technologies: ['Google Gemini API', 'Function Calling', 'Authenticated Backend Functions', 'Authorisation Controls'],
+        label: 'AI & Retrieval',
+        technologies: ['Google Gemini API', 'Function Calling', 'RAG', 'pgvector', 'Authorised Backend Functions'],
       },
       {
         label: 'Tools & Architecture',
@@ -310,6 +316,7 @@ export const resumeData = {
     responsibilities: [
       'Architected a full-stack financial platform using Next.js, React.js, TypeScript, Node.js, Express.js, Prisma ORM, and PostgreSQL with reusable components and type-safe REST API services.',
       'Integrated Google Gemini API using secure function calling with Node.js and TypeScript, enabling conversational access to account balances, transaction history, and withdrawal statuses through authenticated, authorised backend functions without direct database access.',
+      'Built a RAG pipeline using PostgreSQL/pgvector, document embeddings and hybrid search to ground AI responses in approved TradePro knowledge documents, with source citations.',
       'Implemented secure authentication, Veriff KYC, multi-currency deposits, withdrawals, transfers, Stripe payments, live market data, portfolio views, and transaction history workflows.',
       'Delivered responsive, accessible trading dashboards with Playwright coverage, server-side pagination, performance-conscious data loading, and reusable custom React hooks.',
     ],

@@ -359,7 +359,7 @@ body {
 }
 
 .resume-experience-body > ul li {
-  padding: 0 0 1mm 0.2mm;
+  padding: 0 0 0.5mm 0.2mm;
   color: var(--resume-body);
   font-size: 10pt;
   font-weight: 500;

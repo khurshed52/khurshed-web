@@ -24,11 +24,13 @@ const tradeProCaseStudy = [
   { title: 'Core workflow', body: 'The product supports authentication, customer onboarding, Veriff KYC, deposits, withdrawals, transfers, Stripe payments, portfolio views and transaction history.' },
   { title: 'Frontend architecture', body: 'The interface uses Next.js, React and TypeScript with reusable components, custom hooks, type-safe API services, responsive dashboards and server-side pagination.' },
   { title: 'Backend and data layer', body: 'Node.js and Express provide REST APIs, with Prisma ORM and PostgreSQL supporting application data and financial workflows.' },
-  { title: 'AI safety and controlled function calling', body: 'Google Gemini uses server-controlled function calling through authenticated and authorized backend functions. The AI does not receive direct database access.' },
-  { title: 'Security considerations', body: 'Authentication and authorization protect account workflows and backend functions, while KYC and payment integrations remain server controlled.' },
+  { title: 'AI safety and controlled function calling', body: 'Google Gemini uses server-controlled function calling through authenticated and authorised, read-only backend functions. The AI does not receive direct database access and cannot execute financial actions.' },
+  { title: 'RAG and retrieval architecture', body: 'Retrieval-Augmented Generation uses PostgreSQL/pgvector, document embeddings and hybrid search to ground responses in approved TradePro knowledge documents, with source citations.' },
+  { title: 'Evidence-grounded responses', body: 'Retrieved passages provide approved context for Gemini responses, helping users trace answers back to the supporting TradePro knowledge sources.' },
+  { title: 'Security considerations', body: 'Authentication and authorisation protect account workflows and backend functions, while KYC and payment integrations remain server controlled.' },
   { title: 'Accessibility and responsive design', body: 'The component-based interface is designed to adapt across screen sizes with clear, consistent account, transaction and market-data views.' },
-  { title: 'Technical challenges', body: 'The implementation coordinates type-safe frontend and backend workflows across onboarding, KYC, wallets, payments, live market data, transaction reporting and controlled AI actions.' },
-  { title: 'Technology stack', body: 'Next.js, React, TypeScript, Node.js, Express, PostgreSQL, Prisma ORM, REST APIs, Veriff, Stripe, live market data APIs and Google Gemini.' },
+  { title: 'Technical challenges', body: 'The implementation coordinates type-safe frontend and backend workflows across onboarding, KYC, wallets, payments, live market data, transaction reporting and controlled AI assistance.' },
+  { title: 'Technology stack', body: 'Next.js, React, TypeScript, Node.js, Express, PostgreSQL, pgvector, Prisma ORM, REST APIs, Veriff, Stripe, live market data APIs, Google Gemini, RAG and hybrid search.' },
 ] as const
 
 const skillGroups = [
@@ -70,7 +72,10 @@ const skillGroups = [
       { name: 'Playwright', code: 'PW' },
       { name: 'WCAG 2.1 AA, TDRA', code: 'A11Y' },
       { name: 'Gemini API', code: 'AI' },
-      { name: 'Secure LLM integration', code: 'LLM' },
+      { name: 'LLM integration', code: 'LLM' },
+      { name: 'Function calling', code: 'FN' },
+      { name: 'RAG', code: 'RAG' },
+      { name: 'PostgreSQL/pgvector', code: 'PGV' },
       { name: 'CI/CD', code: 'CD' },
     ],
   },
@@ -378,13 +383,13 @@ export default function CinematicPortfolio() {
       <>
           <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-[#050712]/58 backdrop-blur-2xl">
             <div className="mx-auto flex max-w-[1500px] items-center justify-between px-5 py-4 sm:px-8">
-              <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })} className="text-left">
+              <button type="button" aria-label="Khurshed Khan — return to top" onClick={() => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })} className="rounded-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-300">
                 <span className="portfolio-display block text-sm font-semibold tracking-[0.16em] text-white">KHURSHED KHAN</span>
                 <span className="portfolio-label mt-1 block text-[10px] uppercase tracking-[0.24em] text-sky-300">ENGINEERING RELIABLE DIGITAL PRODUCTS</span>
               </button>
               <nav aria-label="Portfolio chapters" className="hidden items-center gap-8 md:flex lg:gap-12">
                 {chapters.map((chapter, index) => (
-                  <button key={chapter} type="button" onClick={() => scrollToChapter(index)} className={`portfolio-label rounded-full px-2 py-2 text-xs font-semibold transition ${activeChapter === index ? 'bg-white px-4 text-slate-950' : 'text-slate-300 hover:bg-white/5 hover:text-white'}`}>{chapter}</button>
+                  <button key={chapter} type="button" onClick={() => scrollToChapter(index)} className={`portfolio-label rounded-full px-2 py-2 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300 ${activeChapter === index ? 'bg-white px-4 text-slate-950' : 'text-slate-300 hover:bg-white/5 hover:text-white'}`}>{chapter}</button>
                 ))}
               </nav>
               <div className="flex items-center gap-3">
@@ -403,7 +408,8 @@ export default function CinematicPortfolio() {
                   href="/Resume.pdf"
                   target="_blank"
                   rel="noreferrer"
-                  className="hidden rounded-full border border-sky-300/25 bg-sky-300/10 px-4 py-2 text-xs font-medium text-sky-100 transition hover:bg-sky-300 hover:text-slate-950 md:inline-flex"
+                  aria-label="Open Khurshed Khan’s latest resume in a new tab"
+                  className="hidden rounded-full border border-sky-300/25 bg-sky-300/10 px-4 py-2 text-xs font-medium text-sky-100 transition hover:bg-sky-300 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300 md:inline-flex"
                 >
                   Resume <ArrowUpRight className="ml-1 inline" size={13} />
                 </Link>
@@ -481,9 +487,9 @@ export default function CinematicPortfolio() {
               <div className="max-w-[690px]">
                 <p className="hero-role-badge portfolio-label">
                   <Code2 size={17} aria-hidden="true" />
-                  <span>Senior Frontend Developer</span>
+                  <span>Senior Frontend &amp; Full-Stack Developer</span>
                   <span className="text-white/35">·</span>
-                  <span>Full-Stack Developer</span>
+                  <span>AI Integration</span>
                 </p>
                 <h1 className="mt-7 text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.045em] text-white drop-shadow-[0_3px_18px_rgba(0,0,0,0.85)] lg:text-5xl xl:text-6xl">
                   I build
@@ -537,7 +543,7 @@ export default function CinematicPortfolio() {
                   </div>
                   <div className="px-1 pb-1 pt-4">
                     <h3 className="text-2xl font-semibold tracking-[-0.03em] text-white">{project.name}</h3>
-                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-400">{project.description}</p>
+                    <p className="mt-2 line-clamp-4 text-sm leading-6 text-slate-400">{project.description}</p>
                     <div className="mt-4 flex flex-wrap gap-2">{project.stack.map((tech) => <span key={tech} className="rounded-full border border-white/10 px-3 py-1 text-[11px] text-slate-300">{tech}</span>)}</div>
                     <div className="mt-4 flex flex-wrap items-center gap-5">
                       <Link href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.name} live site`} className="inline-flex items-center gap-2 text-sm font-medium text-sky-300 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-300">View live site <ArrowUpRight size={15} /></Link>
@@ -761,16 +767,18 @@ function ContactImageSlider({ reducedMotion }: { reducedMotion: boolean }) {
           />
         </div>
       ))}
-      <div className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2" aria-label={`Slide ${activeSlide + 1} of ${contactSlides.length}`}>
+      <div className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 items-center" aria-label={`Slide ${activeSlide + 1} of ${contactSlides.length}`}>
         {contactSlides.map((slide, index) => (
           <button
             key={slide.src}
             type="button"
             onClick={() => setActiveSlide(index)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${index === activeSlide ? 'w-7 bg-teal-300' : 'w-1.5 bg-white/30 hover:bg-white/55'}`}
+            className="group inline-flex h-10 w-10 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
             aria-label={`Show illustration ${index + 1}`}
             aria-current={index === activeSlide ? 'true' : undefined}
-          />
+          >
+            <span className={`h-1.5 rounded-full transition-all duration-300 ${index === activeSlide ? 'w-7 bg-teal-300' : 'w-1.5 bg-white/30 group-hover:bg-white/55'}`} aria-hidden="true" />
+          </button>
         ))}
       </div>
     </div>
