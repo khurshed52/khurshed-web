@@ -144,6 +144,14 @@ export const resumeTargets = {
       },
     },
   },
+  'senior-frontend': {
+    filename: 'Khurshed-Khan-Senior-Frontend-Developer.pdf',
+    role: 'Senior Frontend Developer | React, Next.js, Angular & AI Integration',
+  },
+  'senior-fullstack': {
+    filename: 'Khurshed-Khan-Senior-Full-Stack-Developer.pdf',
+    role: 'Senior Full-Stack Developer | React, Node.js & AI Integration',
+  },
 } as const
 
 export type ResumeTarget = keyof typeof resumeTargets
@@ -153,5 +161,7 @@ export function parseResumeTarget(
 ): ResumeTarget {
   if (value === 'uae-fullstack') return 'uae-fullstack'
   if (value === 'angular-frontend') return 'angular-frontend'
+  if (value === 'senior-frontend') return 'senior-frontend'
+  if (value === 'senior-fullstack') return 'senior-fullstack'
   return 'default'
 }

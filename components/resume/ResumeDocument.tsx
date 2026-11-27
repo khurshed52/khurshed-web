@@ -3,6 +3,7 @@ import {
   BriefcaseBusiness,
   GraduationCap,
   Globe2,
+  Github,
   Languages,
   Linkedin,
   Mail,
@@ -45,15 +46,14 @@ function ResumeHeader({
     <header className="resume-header">
       <div className="resume-header-panel">
         <h1>{profile.name}</h1>
-        <p className="resume-role">{profile.role}</p>
+        <p className="resume-role">
+          <span>{profile.role}</span>
+        </p>
 
         <div className="resume-contact-row">
           <span className="resume-contact-item">
             <MapPin size={12} />
             <span>{profile.location}</span>
-            {/* <span className="resume-relocation">
-              {profile.relocation}
-            </span>  */}
           </span>
 
           <a href={`tel:${profile.phone}`}>
@@ -82,6 +82,11 @@ function ResumeHeader({
           >
             <Linkedin size={11} />
             <span>{profile.linkedin.label}</span>
+          </a>
+
+          <a href={profile.github.url} target="_blank" rel="noreferrer">
+            <Github size={11} />
+            <span>{profile.github.label}</span>
           </a>
         </div>
 

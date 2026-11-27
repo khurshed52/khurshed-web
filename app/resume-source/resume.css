@@ -78,6 +78,10 @@ body {
 }
 
 .resume-role {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4mm;
   margin-bottom: 2mm;
   color: var(--resume-teal-dark);
   font-size: 13pt;
@@ -94,7 +98,7 @@ body {
   flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-start;
-  gap: 3mm;
+  gap: 1.7mm;
 }
 
 .resume-contact-row a,
@@ -103,7 +107,7 @@ body {
   align-items: center;
   gap: 1mm;
   color: var(--resume-text);
-  font-size: 7.25pt;
+  font-size: 6.7pt;
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
@@ -112,7 +116,7 @@ body {
 
 .resume-contact-row a + a,
 .resume-contact-item + a {
-  padding-left: 3mm;
+  padding-left: 1.7mm;
   border-left: 0.25mm solid #a9afb7;
 }
 
@@ -121,19 +125,6 @@ body {
   stroke-width: 2.4;
 }
 
-.resume-relocation {
-  display: inline-flex;
-  align-items: center;
-  color: var(--resume-teal-dark);
-  font-size: 7pt;
-  font-weight: 700;
-}
-
-.resume-relocation::before {
-  margin-right: 1.3mm;
-  color: #a9afb7;
-  content: '|';
-}
 
 .resume-first-page-content {
   padding: 0 5mm 4mm;
@@ -359,7 +350,7 @@ body {
 }
 
 .resume-experience-body > ul li {
-  padding: 0 0 0.5mm 0.2mm;
+  padding: 0 0 0.2mm 0.2mm;
   color: var(--resume-body);
   font-size: 10pt;
   font-weight: 500;
@@ -788,6 +779,34 @@ body {
 .resume-project-stack-groups span {
   font-weight: 500;
 }
+
+/* Use the available first-page height while preserving the master typography. */
+.resume-source-page[data-resume-target='senior-frontend'] .resume-experience:not(:last-child),
+.resume-source-page[data-resume-target='senior-fullstack'] .resume-experience:not(:last-child) {
+  padding-bottom: 0.9mm;
+}
+
+.resume-source-page[data-resume-target='senior-frontend'] .resume-experience + .resume-experience,
+.resume-source-page[data-resume-target='senior-fullstack'] .resume-experience + .resume-experience {
+  padding-top: 0.9mm;
+}
+
+.resume-source-page[data-resume-target='senior-frontend'] .resume-experience:not(:last-child) {
+  padding-bottom: 0.7mm;
+}
+
+.resume-source-page[data-resume-target='senior-frontend'] .resume-experience + .resume-experience {
+  padding-top: 0.7mm;
+}
+
+.resume-source-page[data-resume-target='senior-fullstack'] .resume-experience:not(:last-child) {
+  padding-bottom: 0.7mm;
+}
+
+.resume-source-page[data-resume-target='senior-fullstack'] .resume-experience + .resume-experience {
+  padding-top: 0.7mm;
+}
+
 
 /* PRINT */
 @page { size: A4; margin: 0; }

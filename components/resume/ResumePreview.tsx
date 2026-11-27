@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 
 export function ResumePreview() {
+  const [target, setTarget] = useState('default')
   const [isLoading, setIsLoading] = useState(true)
   const [hasError, setHasError] = useState(false)
 
@@ -35,8 +36,23 @@ export function ResumePreview() {
         </div>
 
         <div className="flex items-center gap-3">
+          <label className="sr-only" htmlFor="resume-target">Resume variant</label>
+          <select
+            id="resume-target"
+            value={target}
+            onChange={(event) => {
+              setTarget(event.target.value)
+              setIsLoading(true)
+              setHasError(false)
+            }}
+            className="h-10 rounded-lg border border-border bg-panel px-3 text-sm text-zinc-200"
+          >
+            <option value="default">Master CV</option>
+            <option value="senior-frontend">Senior Frontend</option>
+            <option value="senior-fullstack">Senior Full-Stack</option>
+          </select>
           <a
-            href="/Resume.pdf?download=1"
+            href={`/Resume.pdf?target=${target}&download=1`}
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#0e8fdb] px-5 text-sm font-medium text-white transition hover:bg-[#159ce8]"
           >
             <Download size={16} />
@@ -44,7 +60,7 @@ export function ResumePreview() {
           </a>
 
           <a
-            href="/Resume.pdf"
+            href={`/Resume.pdf?target=${target}`}
             target="_blank"
             rel="noreferrer"
             className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-panel px-5 text-sm font-medium text-zinc-200 transition hover:bg-panel/70"
@@ -111,7 +127,7 @@ export function ResumePreview() {
                     )
 
                   if (iframe) {
-                    iframe.src = `/Resume.pdf?t=${Date.now()}`
+                    iframe.src = `/Resume.pdf?target=${target}&t=${Date.now()}`
                   }
                 }}
                 className="mt-5 rounded-lg bg-[#0e8fdb] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#159ce8]"
@@ -124,7 +140,8 @@ export function ResumePreview() {
 
         <iframe
           data-resume-iframe
-          src="/Resume.pdf"
+          src={`/Resume.pdf?target=${target}`}
+          key={target}
           title="Khurshed Khan Resume"
           className="h-full min-h-[720px] w-full border-0"
           onLoad={() => {

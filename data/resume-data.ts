@@ -49,7 +49,6 @@ export const resumeData = {
     name: 'Khurshed Khan',
     role: 'Senior Frontend & Full-Stack Developer | AI Integration',
     location: 'Dubai, UAE',
-    relocation: 'Open to Relocate to India',
     phone: '+971 559553204',
     email: 'Khurshedkhan52@gmail.com',
 
@@ -63,18 +62,23 @@ export const resumeData = {
       url: 'https://www.linkedin.com/in/khurshedkhandev/',
     },
 
+    github: {
+      label: 'github.com/khurshed52',
+      url: 'https://github.com/khurshed52',
+    },
+
     photo: '/resume/profile.png',
   },
 
   summary:
-    'Senior Frontend Developer and Full-Stack Developer with 9+ years of experience delivering scalable FinTech, Forex/CFD, enterprise and UAE government applications, specialising in React, Next.js, Angular and TypeScript. Full-stack experience across Node.js, PostgreSQL, real-time WebSocket systems and secure financial workflows. Hands-on experience integrating LLMs with secure Google Gemini function calling and RAG (PostgreSQL/pgvector), and currently building AI agents. Experienced in technical leadership, multilingual Arabic RTL applications, and WCAG 2.1 AA and UAE TDRA-aligned delivery.',
+    'Senior Frontend & Full-Stack Developer with 9+ years of experience delivering scalable FinTech, Forex/CFD, enterprise and UAE government applications, specialising in React, Next.js, Angular and TypeScript. Experienced in building real-time trading dashboards, secure financial workflows and full-stack applications using Node.js, Express, PostgreSQL and Prisma. Hands-on experience integrating LLMs with secure Google Gemini function calling and Retrieval-Augmented Generation (RAG) using PostgreSQL/pgvector, and currently building AI agents. Experienced in technical leadership, mentoring and code reviews, multilingual Arabic RTL / English LTR applications, WCAG 2.1 AA accessibility and UAE TDRA-aligned delivery.',
 
   skillGroups: [
     {
       title: 'Frontend Technologies',
       skills: [
-        'React.js (ReactJS)',
-        'Next.js (NextJS)',
+        'React.js',
+        'Next.js',
         'Angular 19',
         'TypeScript',
         'JavaScript (ES6+)',
@@ -316,7 +320,7 @@ export const resumeData = {
     responsibilities: [
       'Architected a full-stack financial platform using Next.js, React.js, TypeScript, Node.js, Express.js, Prisma ORM, and PostgreSQL with reusable components and type-safe REST API services.',
       'Integrated Google Gemini API using secure function calling with Node.js and TypeScript, enabling conversational access to account balances, transaction history, and withdrawal statuses through authenticated, authorised backend functions without direct database access.',
-      'Built a RAG pipeline using PostgreSQL/pgvector, document embeddings and hybrid search to ground AI responses in approved TradePro knowledge documents, with source citations.',
+      'Built a RAG pipeline using PostgreSQL/pgvector, document embeddings and hybrid search to ground AI responses in approved TradePro knowledge documents, with source citations; AI agents are in development.',
       'Implemented secure authentication, Veriff KYC, multi-currency deposits, withdrawals, transfers, Stripe payments, live market data, portfolio views, and transaction history workflows.',
       'Delivered responsive, accessible trading dashboards with Playwright coverage, server-side pagination, performance-conscious data loading, and reusable custom React hooks.',
     ],
@@ -372,3 +376,4 @@ export const resumeData = {
 } as const
 
 export type ResumeData = typeof resumeData
+
