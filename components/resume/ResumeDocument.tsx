@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import {
   BriefcaseBusiness,
+  Code2,
   GraduationCap,
   Globe2,
   Github,
@@ -15,6 +16,7 @@ import {
 } from 'lucide-react'
 
 import type { ResolvedResumeData } from '@/lib/resume/getResumeData'
+import type { ResumeTarget } from '@/data/resume-targets'
 import ProjectCard from './ProjectCard'
 
 function FirstPageSectionTitle({
@@ -38,57 +40,59 @@ function FirstPageSectionTitle({
 
 function ResumeHeader({
   profile,
+  nationality,
+  approvedFrontend = false,
+  approvedDesignation,
+  approvedMajorSkills,
 }: {
   profile: ResolvedResumeData['profile']
+  nationality?: string
+  approvedFrontend?: boolean
+  approvedDesignation?: string
+  approvedMajorSkills?: string
 }) {
+
+  const [designation, majorSkills] = approvedFrontend
+    ? [
+        approvedDesignation ?? 'Senior Frontend Developer',
+        approvedMajorSkills ?? 'React.js, Next.js, Angular, TypeScript | FinTech & AI Integration',
+      ]
+    : [profile.role, '']
 
   return (
     <header className="resume-header">
       <div className="resume-header-panel">
         <h1>{profile.name}</h1>
-        <p className="resume-role">
-          <span>{profile.role}</span>
-        </p>
+        <p className="resume-role"><span>{designation}</span></p>
+        {approvedFrontend && (
+          <p className="resume-major-skills">{majorSkills}</p>
+        )}
 
-        <div className="resume-contact-row">
-          <span className="resume-contact-item">
-            <MapPin size={12} />
-            <span>{profile.location}</span>
-          </span>
-
-          <a href={`tel:${profile.phone}`}>
-            <Phone size={11} />
-            <span>{profile.phone}</span>
-          </a>
-
-          <a href={`mailto:${profile.email}`}>
-            <Mail size={11} />
-            <span>{profile.email}</span>
-          </a>
-
-          <a
-            href={profile.website.url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Globe2 size={11} />
-            <span>{profile.website.label}</span>
-          </a>
-
-          <a
-            href={profile.linkedin.url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Linkedin size={11} />
-            <span>{profile.linkedin.label}</span>
-          </a>
-
-          <a href={profile.github.url} target="_blank" rel="noreferrer">
-            <Github size={11} />
-            <span>{profile.github.label}</span>
-          </a>
-        </div>
+        {approvedFrontend ? (
+          <div className="resume-approved-contact">
+            <div className="resume-contact-row">
+              <span className="resume-contact-item"><MapPin size={12} /><span>{profile.location}</span></span>
+              <span className="resume-contact-item resume-header-nationality"><Globe2 size={11} /><span>Nationality: {nationality}</span></span>
+              <a href={`tel:${profile.phone}`}><Phone size={11} /><span>{profile.phone}</span></a>
+              <a href={`mailto:${profile.email}`}><Mail size={11} /><span>{profile.email}</span></a>
+            </div>
+            <div className="resume-contact-row">
+              <a href={profile.website.url} target="_blank" rel="noreferrer"><Globe2 size={11} /><span>{profile.website.label}</span></a>
+              <a href={profile.linkedin.url} target="_blank" rel="noreferrer"><Linkedin size={11} /><span>{profile.linkedin.label}</span></a>
+              <a href={profile.github.url} target="_blank" rel="noreferrer"><Github size={11} /><span>{profile.github.label}</span></a>
+            </div>
+          </div>
+        ) : (
+          <div className="resume-contact-row">
+            <span className="resume-contact-item"><MapPin size={12} /><span>{profile.location}</span></span>
+            {nationality && <span className="resume-contact-item resume-header-nationality"><Globe2 size={11} /><span>Nationality: {nationality}</span></span>}
+            <a href={`tel:${profile.phone}`}><Phone size={11} /><span>{profile.phone}</span></a>
+            <a href={`mailto:${profile.email}`}><Mail size={11} /><span>{profile.email}</span></a>
+            <a href={profile.website.url} target="_blank" rel="noreferrer"><Globe2 size={11} /><span>{profile.website.label}</span></a>
+            <a href={profile.linkedin.url} target="_blank" rel="noreferrer"><Linkedin size={11} /><span>{profile.linkedin.label}</span></a>
+            <a href={profile.github.url} target="_blank" rel="noreferrer"><Github size={11} /><span>{profile.github.label}</span></a>
+          </div>
+        )}
 
       </div>
     </header>
@@ -104,10 +108,12 @@ function SkillsTable({
 }) {
   const rows = [
     ...skillGroups,
-    {
-      title: 'Architecture & Delivery',
-      skills: softSkills,
-    },
+    ...(softSkills.length > 0
+      ? [{
+          title: 'Architecture & Delivery',
+          skills: softSkills,
+        }]
+      : []),
   ]
 
   return (
@@ -148,7 +154,9 @@ function EmploymentHistory({
 
       nodes.push(
         <span
-          className="resume-experience-emphasis"
+          className={highlight === 'cross-browser compatibility'
+            ? 'resume-nowrap-text'
+            : 'resume-experience-emphasis'}
           key={`${highlight}-${start}`}
         >
           {highlight}
@@ -267,10 +275,28 @@ function ResumeFooterDetails({
   )
 }
 
-function FirstPage({ data }: { data: ResolvedResumeData }) {
+function FirstPage({
+  data,
+  showHeaderNationality = false,
+  approvedFrontend = false,
+  approvedDesignation,
+  approvedMajorSkills,
+}: {
+  data: ResolvedResumeData
+  showHeaderNationality?: boolean
+  approvedFrontend?: boolean
+  approvedDesignation?: string
+  approvedMajorSkills?: string
+}) {
   return (
     <section className="resume-page resume-page-one">
-      <ResumeHeader profile={data.profile} />
+      <ResumeHeader
+        profile={data.profile}
+        nationality={showHeaderNationality ? data.nationality : undefined}
+        approvedFrontend={approvedFrontend}
+        approvedDesignation={approvedDesignation}
+        approvedMajorSkills={approvedMajorSkills}
+      />
 
       <main className="resume-first-page-content">
         <section className="resume-first-section resume-summary-section">
@@ -302,6 +328,7 @@ function FirstPage({ data }: { data: ResolvedResumeData }) {
           <EmploymentHistory experience={data.experience} />
         </section>
       </main>
+      {approvedFrontend && <span className="resume-page-number">1 / 2</span>}
     </section>
   )
 }
@@ -322,19 +349,24 @@ function ProjectMeta({
   )
 }
 
-function SecondPage({ data }: { data: ResolvedResumeData }) {
+function ProjectList({
+  data,
+  approvedFrontend = false,
+  protectEndToEnd = false,
+}: {
+  data: ResolvedResumeData
+  approvedFrontend?: boolean
+  protectEndToEnd?: boolean
+}) {
   return (
-    <section className="resume-page resume-page-two">
-      <div className="resume-second-page-education">
-        <ResumeFooterDetails
-          education={data.education}
-          languages={data.languages}
-          nationality={data.nationality}
-        />
-      </div>
-
+    <>
       <header className="resume-project-page-header">
         <div>
+          {approvedFrontend && (
+            <span className="resume-project-page-icon" aria-hidden="true">
+              <Code2 size={15} />
+            </span>
+          )}
           <h1>Selected Projects</h1>
           <span aria-hidden="true" />
         </div>
@@ -346,25 +378,147 @@ function SecondPage({ data }: { data: ResolvedResumeData }) {
             key={project.name}
             project={project}
             index={index}
+            approvedFrontend={approvedFrontend}
+            protectEndToEnd={protectEndToEnd}
           />
         ))}
       </div>
+    </>
+  )
+}
+
+function UaeFrontendFooter({
+  education,
+  languages,
+  approvedFrontend = false,
+}: {
+  education: ResolvedResumeData['education']
+  languages: ResolvedResumeData['languages']
+  approvedFrontend?: boolean
+}) {
+  return (
+    <footer className="resume-uae-footer">
+      <section>
+        <span className="resume-footer-icon" aria-hidden="true">
+          <GraduationCap size={16} />
+        </span>
+        <div>
+          <h2>Education</h2>
+          {education.map((item) => (
+            <article key={`${item.degree}-${item.period}`}>
+              {approvedFrontend ? (
+                <>
+                  <h3>{item.degree} - {item.specialization}</h3>
+                  <p>{item.institution}, {item.location} | {item.period}</p>
+                </>
+              ) : (
+                <>
+                  <h3>{item.degree}</h3>
+                  <p>{item.specialization}</p>
+                  <p>{item.institution}, {item.location}</p>
+                  <strong>{item.period}</strong>
+                </>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <span className="resume-footer-icon" aria-hidden="true">
+          <Languages size={16} />
+        </span>
+        <div>
+          <h2>Languages</h2>
+          <p>{languages.join(', ')}</p>
+        </div>
+      </section>
+    </footer>
+  )
+}
+
+function SecondPage({
+  data,
+  projectsFirst = false,
+  approvedFrontend = false,
+  protectEndToEnd = false,
+}: {
+  data: ResolvedResumeData
+  projectsFirst?: boolean
+  approvedFrontend?: boolean
+  protectEndToEnd?: boolean
+}) {
+  if (projectsFirst) {
+    return (
+      <section className="resume-page resume-page-two resume-page-two-projects-first">
+        <ProjectList
+          data={data}
+          approvedFrontend={approvedFrontend}
+          protectEndToEnd={protectEndToEnd}
+        />
+        <UaeFrontendFooter
+          education={data.education}
+          languages={data.languages}
+          approvedFrontend={approvedFrontend}
+        />
+        {approvedFrontend && <span className="resume-page-number">2 / 2</span>}
+      </section>
+    )
+  }
+
+  return (
+    <section className="resume-page resume-page-two">
+      <div className="resume-second-page-education">
+        <ResumeFooterDetails
+          education={data.education}
+          languages={data.languages}
+          nationality={data.nationality}
+        />
+      </div>
+      <ProjectList data={data} />
     </section>
   )
 }
 
 export function ResumeDocument({
   data,
+  target = 'default',
 }: {
   data: ResolvedResumeData
+  target?: ResumeTarget
 }) {
+  const isUaeFrontend = target === 'senior-frontend-uae'
+  const isApprovedFrontend = target === 'senior-frontend'
+  const isApprovedFullStack = target === 'senior-fullstack'
+  const isApprovedFullStackAi = target === 'senior-fullstack-ai'
+  const usesApprovedDesign = isApprovedFrontend || isApprovedFullStack || isApprovedFullStackAi
+
   return (
     <div
       className="resume-document"
       data-resume-ready="true"
     >
-      <FirstPage data={data} />
-      <SecondPage data={data} />
+      <FirstPage
+        data={data}
+        showHeaderNationality={isUaeFrontend || usesApprovedDesign}
+        approvedFrontend={usesApprovedDesign}
+        approvedDesignation={isApprovedFullStackAi
+          ? 'Senior Full-Stack AI Engineer'
+          : isApprovedFullStack
+            ? 'Senior Full-Stack Developer'
+            : undefined}
+        approvedMajorSkills={isApprovedFullStackAi
+          ? 'React.js, Next.js, Node.js, TypeScript, PostgreSQL | Generative AI & Agentic AI'
+          : isApprovedFullStack
+            ? 'React.js, Next.js, Node.js, TypeScript, PostgreSQL | FinTech & AI Integration'
+            : undefined}
+      />
+      <SecondPage
+        data={data}
+        projectsFirst={isUaeFrontend || usesApprovedDesign}
+        approvedFrontend={usesApprovedDesign}
+        protectEndToEnd={isApprovedFullStack}
+      />
     </div>
   )
 }

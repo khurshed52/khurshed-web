@@ -49,7 +49,10 @@ export function ResumePreview() {
           >
             <option value="default">Master CV</option>
             <option value="senior-frontend">Senior Frontend</option>
+            <option value="senior-frontend-uae">Senior Frontend UAE</option>
+            <option value="angular-exchange-house">Angular Exchange House</option>
             <option value="senior-fullstack">Senior Full-Stack</option>
+            <option value="senior-fullstack-ai">Senior Full-Stack AI Engineer</option>
           </select>
           <a
             href={`/Resume.pdf?target=${target}&download=1`}

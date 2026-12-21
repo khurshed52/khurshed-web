@@ -5,7 +5,7 @@ import { parseResumeTarget } from '@/data/resume-targets'
 import { getResumeData } from '@/lib/resume/getResumeData'
 
 import './resume.css'
-import { ibmPlexSans } from '@/app/fonts'
+import { ibmPlexSans, inter } from '@/app/fonts'
 
 export const metadata: Metadata = {
   title: 'Khurshed Khan Resume',
@@ -22,13 +22,17 @@ export default function ResumeSourcePage({
 }) {
   const target = parseResumeTarget(searchParams.target)
   const data = getResumeData(target)
+  const designTarget = target === 'senior-fullstack-ai' || target === 'senior-fullstack'
+    ? 'senior-frontend'
+    : target
 
   return (
     <main
-      className={`${ibmPlexSans.variable} resume-source-page`}
-      data-resume-target={target}
+      className={`${ibmPlexSans.variable} ${inter.variable} resume-source-page`}
+      data-resume-target={designTarget}
+      data-resume-variant={target}
     >
-      <ResumeDocument data={data} />
+      <ResumeDocument data={data} target={target} />
     </main>
   )
 }

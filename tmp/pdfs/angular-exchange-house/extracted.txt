@@ -1,0 +1,114 @@
+KHURSHED KHAN
+Senior Frontend Developer | Angular & TypeScript
+Dubai, UAE +971 559553204 Khurshedkhan52@gmail.com khurshedkhan.dev linkedin.com/in/khurshedkhandev github.com/khurshed52
+PROFESSIONAL SUMMARY
+Senior Frontend Developer with 9+ years of experience delivering secure, responsive, and high-performance
+FinTech, Forex/CFD, enterprise, and UAE government applications. Strong expertise in Angular 19, TypeScript,
+JavaScript, HTML5, CSS3, reusable component architecture, NgRx state management, and secure REST API
+integration. Experienced in building client portal workflows for authentication, KYC, account management,
+payments, real-time financial dashboards, and large-data interfaces. Skilled in frontend performance optimisation,
+WebSockets, CSP and XSS/CSRF mitigation, cross-browser compatibility, WCAG 2.1 AA accessibility, multilingual
+Arabic RTL / English LTR applications, technical leadership, code reviews, and mentoring.
+TECHNICAL SKILLS
+Angular 19, TypeScript, JavaScript (ES6+), HTML5, CSS3, React.js, Next.js,
+Frontend Technologies
+Vue.js, Nuxt.js
+NgRx, Angular Material, Redux, Tailwind CSS, Ant Design, Reusable UI
+State Management & UI
+Components
+Stripe, Veriff KYC, PSP integrations, authentication, live market data APIs,
+FinTech & Integrations
+Arabic RTL/LTR, i18n
+Node.js, Express.js, REST APIs, WebSockets, PostgreSQL, Prisma ORM,
+Backend & API Development
+Postman
+Playwright, front-end performance optimisation, responsive design, cross-
+Quality, Performance & Security
+browser testing, WCAG 2.1 AA, UAE TDRA, CSP, XSS/CSRF mitigation
+Visualization & Media Highcharts, Recharts, Chart.js, Mapbox, Video.js
+Google Gemini API, LLM Integration, Function Calling, RAG,
+AI Integration
+PostgreSQL/pgvector
+System Design, Frontend Architecture, Technical Decision-Making, Code
+Architecture & Delivery
+Reviews, Mentorship, CI/CD, Git/GitHub, Agile/Scrum
+PROFESSIONAL EXPERIENCE
+Senior Frontend Developer | Trive International, Dubai | October 2025 – Present
+Lead frontend development for secure Forex/CFD account and trading workflows using React.js, Next.js,
+TypeScript, and REST API integrations.
+Deliver Angular 19 client portal features using TypeScript and NgRx, including authentication, KYC,
+account management, and payment workflows.
+Built real-time trading dashboards using WebSockets for live market data.
+Reduced page load time by 40% through code-splitting, lazy loading, and bundle optimisation.
+Architected a library of 20+ reusable UI components, accelerating feature development.
+Lead technical decision-making for a team of 3–5 developers, including code reviews and architecture
+improvements.
+Senior Frontend Developer | CPT Markets, Dubai | March 2021 – September 2025
+Engineered and maintained global trading platforms using React.js, Next.js, Vue.js, and TypeScript.
+Built real-time dashboards, GIS maps, and video interfaces using Highcharts, Mapbox, and Video.js.
+Delivered multilingual Arabic and English experiences using i18n for international users and regional
+markets.
+Integrated REST APIs, WebSockets, and financial systems for live prices and account workflows.
+Built reusable UI components, mentored junior developers, and partnered with UX and backend teams to
+improve delivery speed and code quality.
+Frontend Developer | Micro Pro LLC — General Authority of Sports, Dubai | February 2017 – February 2021
+Developed responsive, accessible, and interactive UAE government applications using Angular, TypeScript,
+JavaScript, HTML5, and CSS3.
+Built reusable Angular components and integrated REST APIs to deliver maintainable and scalable
+government digital services.
+Implemented multilingual Arabic (RTL) and English (LTR) interfaces with consistent layouts, typography, and
+user experience.
+
+--- PAGE BREAK ---
+
+EDUCATION
+Bachelor of Technology (B.Tech) Languages English, Hindi
+Computer Science & Engineering
+Sabarmati University, Ahmedabad, India Nationality Indian
+2011 – 2015
+SELECTED PROJECTS
+Trive Client Portal — Angular Financial Platform
+01 Live Demo
+Senior Frontend Developer | Angular 19 & TypeScript
+RESPONSIBILITIES
+Developed responsive and scalable client portal interfaces using Angular 19, TypeScript, and Ant Design.
+Built secure registration, authentication, KYC verification, and client profile management workflows.
+Managed user sessions, trading workflows, and application state using NgRx.
+Integrated REST APIs for MetaTrader 4 (MT4), MetaTrader 5 (MT5), and real-time client account
+management.
+Integrated payment service providers to support secure wallet deposits, withdrawals, and transaction
+processing.
+TECH STACK
+Angular 19 TypeScript NgRx Ant Design REST APIs Authentication KYC PSP Integration MT4 MT5
+TradePro — AI-Powered Trading Platform
+02 Live Demo Source Code
+Independent Full-Stack Project | FinTech & AI Integration
+RESPONSIBILITIES
+Architected a full-stack financial platform using Next.js, React.js, TypeScript, Node.js, Express.js, Prisma
+ORM, and PostgreSQL with reusable components and type-safe REST API services.
+Integrated Google Gemini API using secure function calling with Node.js and TypeScript, enabling
+conversational access to account balances, transaction history, and withdrawal statuses through
+authenticated, authorised backend functions without direct database access.
+Built a RAG pipeline using PostgreSQL/pgvector, document embeddings and hybrid search to ground AI
+responses in approved TradePro knowledge documents, with source citations; AI agents are in development.
+Implemented secure authentication, Veriff KYC, multi-currency deposits, withdrawals, transfers, Stripe
+payments, live market data, portfolio views, and transaction history workflows.
+Delivered responsive, accessible trading dashboards with Playwright coverage, server-side pagination,
+performance-conscious data loading, and reusable custom React hooks.
+TECH STACK
+Frontend: Next.js, React.js, TypeScript, JavaScript, Tailwind CSS, Ant Design, Recharts
+Backend & Database: Node.js, Express.js, Prisma ORM, PostgreSQL
+Integrations: REST APIs, Live Market Data APIs, Veriff (KYC), Stripe, Currency Exchange APIs
+AI & Retrieval: Google Gemini API, Function Calling, RAG, pgvector, Authorised Backend Functions
+Tools & Architecture: Git, GitHub, Postman, Custom React Hooks, Component-Based Architecture, Server-Side Pagination
+CPT Markets
+03 Live Demo
+Senior Frontend Developer
+RESPONSIBILITIES
+Developed responsive, SEO-friendly market interfaces using Vue.js and Nuxt.js.
+Built reusable UI components and managed application state using Pinia.
+Integrated REST APIs, Mapbox-powered mapping, and Video.js monitoring features.
+Converted approved UI/UX designs into responsive, cross-browser-compatible interfaces optimised for
+performance and technical SEO.
+TECH STACK
+Vue.js Nuxt.js Mapbox Video.js Pinia

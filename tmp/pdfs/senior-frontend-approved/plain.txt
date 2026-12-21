@@ -1,0 +1,145 @@
+KHURSHED KHAN
+Senior Frontend Developer
+
+React.js, Next.js, Angular, TypeScript | FinTech & AI Integration
+Dubai, UAE
+Nationality: Indian
++971 559553204
+khurshedkhan.dev
+linkedin.com/in/khurshedkhandev
+
+Khurshedkhan52@gmail.com
+github.com/khurshed52
+
+PROFESSIONAL SUMMARY
+Senior Frontend Developer with 9+ years of experience delivering FinTech, Forex/CFD and UAE government
+applications. Specialised in React.js, Next.js, Angular, TypeScript, frontend architecture, real-time financial
+dashboards, KYC and payment workflows. Experienced in performance optimisation, secure API integration,
+technical leadership and mentoring, with hands-on Node.js, PostgreSQL and AI integration expertise. Skilled in
+Arabic RTL / English LTR, WCAG 2.1 AA and TDRA-aligned delivery.
+
+TECHNICAL SKILLS
+Frontend
+
+React.js, Next.js, Angular 19, TypeScript, JavaScript (ES6+), Vue.js, Nuxt.js, HTML5, CSS3
+
+State & UI
+
+Redux, NgRx, Zustand, TanStack Query, Pinia, Tailwind CSS, Angular Material, Bootstrap, Ant
+Design, Highcharts, Recharts, Chart.js, Mapbox, Video.js
+
+Backend & APIs
+
+Node.js, Express.js, PostgreSQL, Prisma, REST APIs, WebSockets, Postman, Authentication, Stripe,
+Veriff KYC, PSP Integrations, Live Market Data APIs
+
+AI Integration
+
+Google Gemini API, LLM Integration, Secure Function Calling, RAG with Hybrid Retrieval,
+PostgreSQL/pgvector, Agentic AI Workflows
+
+Architecture & Quality
+
+Frontend Architecture, System Design, Performance Optimisation, Responsive Design, Playwright,
+End-to-End Testing, CSP, XSS/CSRF, CI/CD, Git/GitHub, WCAG 2.1 AA, UAE TDRA, Arabic RTL /
+English LTR, i18n, Agile/Scrum
+
+PROFESSIONAL EXPERIENCE
+Senior Frontend Developer (Full-Stack) | Trive International, Dubai
+
+| October 2025 – Present
+
+Lead architecture and frontend delivery for enterprise Forex/CFD account and trading workflows using React.js,
+Next.js, TypeScript, and secure REST API integrations.
+Deliver Angular 19 client portal features using TypeScript and NgRx for authentication, KYC onboarding, account
+management, payments, deposits, withdrawals, and internal transfers.
+Build real-time financial dashboards and live market data interfaces using WebSockets.
+Optimised page-load performance by 40% through code splitting, lazy loading, and bundle optimisation.
+Architected a library of 20+ reusable UI components, accelerating feature delivery across trading workflows.
+Lead technical decisions, frontend architecture improvements, and code reviews for a team of 3–5 developers.
+Senior Frontend Developer | CPT Markets, Dubai
+
+| March 2021 – September 2025
+
+Engineered and maintained global Forex/CFD trading platforms and financial applications using React.js, Next.js,
+Vue.js, and TypeScript.
+Built real-time market dashboards, GIS maps, and video interfaces using Highcharts, Mapbox, and Video.js.
+Integrated REST APIs, WebSockets, and financial systems for live pricing, account data, and complex client
+workflows.
+Delivered multilingual Arabic and English applications using i18n for international and regional markets.
+Built reusable UI components, mentored junior developers, and partnered with UI/UX and backend teams to improve
+performance, delivery speed, and code quality.
+Frontend Developer | Micro Pro LLC — General Authority of Sports, Dubai
+
+| February 2017 – February 2021
+
+Developed responsive, accessible UAE government digital applications using Angular, TypeScript, JavaScript,
+HTML5, and CSS3.
+Built reusable Angular components and multilingual Arabic (RTL) / English (LTR) interfaces with consistent layouts
+and user experience.
+Delivered WCAG 2.1 AA accessible and UAE TDRA-aligned government interfaces.
+Integrated secure REST APIs, applied CSP and XSS/CSRF mitigation, and optimised performance and
+cross-browser compatibility.
+
+1/2
+
+SELECTED PROJECTS
+01
+
+TradePro - AI-Powered Trading Platform
+Independent full-stack project | FinTech & AI integration
+Live demo
+
+Source code
+
+Designed and developed a full-stack financial platform powered by TradeStack API, with reusable UI
+components and type-safe REST API services.
+Built trading account management, KYC, deposits, withdrawals, internal transfers, live financial dashboards
+and transaction history.
+Integrated Gemini with secure multi-tool function calling for authenticated balance, transaction history and
+withdrawal status enquiries.
+Implemented RAG with PostgreSQL/pgvector, embeddings, hybrid search, source citations and evidence
+verification. Support-agent workflow remains in development.
+Delivered reusable React hooks, server-side pagination, authorised backend proxying and Playwright endto-end coverage for financial and AI-assisted workflows.
+TECH STACK: Next.js, React.js, TypeScript, Tailwind CSS, Ant Design, Recharts, Node.js, Express.js, PostgreSQL,
+Prisma, Google Gemini, pgvector, Stripe, Veriff, Playwright
+
+02
+
+Trive Client Portal
+Professional project | Senior Frontend Developer
+Live demo
+
+Developed responsive Angular 19 and TypeScript portal architecture for registration, authentication, KYC,
+profile and account management.
+Integrated REST APIs for MetaTrader 4 (MT4), MetaTrader 5 (MT5) and real-time account information.
+Integrated PSP services for wallet deposits, withdrawals, internal transfers and transaction processing.
+Managed customer sessions and trading workflows with NgRx and reusable UI components.
+Collaborated with backend and product teams to deliver secure, responsive client workflows.
+TECH STACK: Angular 19, TypeScript, NgRx, Ant Design, REST APIs, MT4/MT5, KYC, PSP Integrations
+
+03
+
+CPT Markets
+Professional project | Senior Frontend Developer
+Live demo
+
+Developed responsive, SEO-friendly customer-facing financial applications using Vue.js, Nuxt.js and
+TypeScript.
+Built reusable UI components and managed application state using Pinia.
+Integrated REST APIs, Mapbox-powered mapping and Video.js monitoring features for international
+interfaces.
+Translated approved UI/UX designs into multilingual, cross-browser-compatible interfaces optimised for
+performance and technical SEO.
+TECH STACK: Vue.js, Nuxt.js, TypeScript, Pinia, REST APIs, Mapbox, Video.js
+
+EDUCATION
+Bachelor of Technology (B.Tech) - Computer Science & Engineering
+Sabarmati University, Ahmedabad, India | 2011 – 2015
+
+LANGUAGES
+English, Hindi
+
+2/2
+
+

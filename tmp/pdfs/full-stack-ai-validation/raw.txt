@@ -1,0 +1,98 @@
+KHURSHED KHAN
+Senior Full-Stack AI Engineer
+React.js, Next.js, Node.js, TypeScript, PostgreSQL | Generative AI & Agentic AI
+Dubai, UAE Nationality: Indian +971 559553204 Khurshedkhan52@gmail.com
+khurshedkhan.dev linkedin.com/in/khurshedkhandev github.com/khurshed52
+PROFESSIONAL SUMMARY
+Senior Full-Stack Engineer with 9+ years of software development experience across FinTech, Forex/CFD,
+enterprise and UAE government applications. Strong frontend expertise in React.js, Next.js and TypeScript,
+complemented by hands-on Node.js, Express.js, PostgreSQL and Prisma development. Built AI-powered
+applications using Google Gemini, Retrieval-Augmented Generation (RAG), hybrid search and secure multi-tool
+function calling. Skilled in financial workflows, system design, technical leadership, Arabic RTL / English LTR,
+WCAG 2.1 AA and UAE TDRA-aligned delivery.
+TECHNICAL SKILLS
+Backend & Data
+Node.js, Express.js, REST APIs, WebSockets, PostgreSQL, Prisma ORM, Redis, BullMQ, Relational
+Database Design
+Frontend & UI
+React.js, Next.js, Angular 19, TypeScript, JavaScript (ES6+), Vue.js, Nuxt.js, HTML5, CSS3, Redux,
+NgRx, Zustand, TanStack Query, Tailwind CSS, Ant Design
+AI Engineering
+Generative AI, Google Gemini API, LLM Integration, Agentic AI Workflows, Secure Multi-Tool
+Function Calling, RAG, Vector Embeddings, Hybrid Search, pgvector
+FinTech & Security
+JWT, RBAC, Zod, Authenticated Tool Execution, Stripe, Veriff KYC, PSP Integrations, Financial
+Transaction Idempotency, CSP, XSS/CSRF
+Architecture & Quality
+Full-Stack Architecture, System Design, Playwright, Vitest, Performance Optimisation, CI/CD,
+Git/GitHub, WCAG 2.1 AA, UAE TDRA, Arabic RTL / English LTR, i18n, Agile/Scrum
+PROFESSIONAL EXPERIENCE
+Senior Frontend Developer (Full-Stack) | Trive International, Dubai | October 2025 – Present
+Lead architecture and frontend delivery for enterprise Forex/CFD account and trading workflows using React.js,
+Next.js, TypeScript, and secure REST API integrations.
+Deliver Angular 19 client portal features using TypeScript and NgRx for authentication, KYC onboarding, account
+management, payments, deposits, withdrawals, and internal transfers.
+Build real-time financial dashboards and live market data interfaces using WebSockets.
+Optimised page-load performance by 40% through code splitting, lazy loading, and bundle optimisation.
+Architected a library of 20+ reusable UI components, accelerating feature delivery across trading workflows.
+Lead technical decisions, frontend architecture improvements, and code reviews for a team of 3–5 developers.
+Senior Frontend Developer | CPT Markets, Dubai | March 2021 – September 2025
+Engineered and maintained global Forex/CFD trading platforms and financial applications using React.js, Next.js,
+Vue.js, and TypeScript.
+Built real-time market dashboards, GIS maps, and video interfaces using Highcharts, Mapbox, and Video.js.
+Integrated REST APIs, WebSockets, and financial systems for live pricing, account data, and complex client
+workflows.
+Delivered multilingual Arabic and English applications using i18n for international and regional markets.
+Built reusable UI components, mentored junior developers, and partnered with UI/UX and backend teams to
+improve performance, delivery speed, and code quality.
+Frontend Developer | Micro Pro LLC — General Authority of Sports, Dubai | February 2017 – February 2021
+Developed responsive, accessible UAE government digital applications using Angular, TypeScript, JavaScript,
+HTML5, and CSS3.
+Built reusable Angular components and multilingual Arabic (RTL) / English (LTR) interfaces with consistent layouts
+and user experience.
+Delivered WCAG 2.1 AA accessible and UAE TDRA-aligned government interfaces.
+Integrated secure REST APIs, applied CSP and XSS/CSRF mitigation, and optimised performance and
+cross-browser compatibility. 1 / 2SELECTED PROJECTS
+01 TradePro — AI-Powered Trading Platform
+Independent full-stack project | FinTech & AI integration
+Live demo Source code
+Built a full-stack FinTech platform with a Gemini-powered conversational AI assistant.
+Implemented secure multi-tool function calling for balances, transaction history and withdrawal status using
+authorised Node.js backend tools, without direct LLM database access.
+Built Retrieval-Augmented Generation (RAG) with document embeddings and PostgreSQL/pgvector,
+combining semantic and keyword retrieval to ground responses in platform knowledge.
+Added document-level source citations and evidence verification for grounded responses.
+Built trading account management, Veriff KYC, deposits, withdrawals, transfers, Stripe payments, live market
+data and financial dashboards using TradeStack API.
+Delivered authorised backend proxying, server-side pagination, reusable React hooks and Playwright
+end‑to‑end tests for financial and AI-assisted workflows.
+TECH STACK: Next.js, React.js, TypeScript, Tailwind CSS, Ant Design, Recharts, Node.js, Express.js, PostgreSQL,
+Prisma, Google Gemini, pgvector, Stripe, Veriff, Playwright
+02 TradeStack API — FinTech Backend Platform
+Independent backend project | Financial systems & API architecture
+Source code
+Architected a modular FinTech backend using Node.js, Express.js, TypeScript, PostgreSQL and Prisma ORM.
+Modelled customer onboarding, KYC, trading accounts, deposits, withdrawals and transfers, with decimal
+financial precision and transaction idempotency.
+Implemented JWT authentication, role-based authorisation, Zod validation and payment-provider
+abstraction with Stripe integration.
+Integrated Redis, BullMQ and WebSockets for queue infrastructure and real-time communication; configured
+Vitest for automated testing.
+TECH STACK: Node.js, Express.js, TypeScript, PostgreSQL, Prisma ORM, Redis, BullMQ, Stripe, JWT, WebSockets,
+Zod, Vitest
+03 Trive Client Portal
+Professional project | Senior Frontend Developer
+Live demo
+Developed responsive Angular 19 and TypeScript portal interfaces for registration, authentication, KYC,
+profiles and account management.
+Integrated REST APIs for MetaTrader 4 (MT4), MetaTrader 5 (MT5) and real-time account information.
+Integrated PSP services for wallet deposits, withdrawals, internal transfers and transaction processing.
+Managed customer sessions and trading workflows with NgRx, collaborating with backend and product
+teams to deliver secure client workflows.
+TECH STACK: Angular 19, TypeScript, NgRx, Ant Design, REST APIs, MT4/MT5, KYC, PSP Integrations
+EDUCATION
+Bachelor of Technology (B.Tech) - Computer Science & Engineering
+Sabarmati University, Ahmedabad, India | 2011 – 2015
+LANGUAGES
+English, Hindi
+2 / 2

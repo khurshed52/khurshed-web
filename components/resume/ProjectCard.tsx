@@ -9,13 +9,32 @@ import type { ResumeProject } from '@/data/resume-data'
 function ProjectCard({
   project,
   index,
+  approvedFrontend = false,
+  protectEndToEnd = false,
 }: {
   project: ResumeProject
   index: number
+  approvedFrontend?: boolean
+  protectEndToEnd?: boolean
 }) {
   const hasLinks = Boolean(
     project.visitLink || project.githubLink
   )
+
+  const renderResponsibility = (responsibility: string) => {
+    const phrase = 'end-to-end'
+    const index = responsibility.indexOf(phrase)
+
+    if (!protectEndToEnd || index === -1) return responsibility
+
+    return (
+      <>
+        {responsibility.slice(0, index)}
+        <span className="resume-nowrap-text">{phrase}</span>
+        {responsibility.slice(index + phrase.length)}
+      </>
+    )
+  }
 
   return (
     <article
@@ -45,7 +64,7 @@ function ProjectCard({
                 rel="noopener noreferrer"
               >
                 <Globe2 aria-hidden="true" />
-                <span>Live Demo</span>
+                <span>{approvedFrontend ? 'Live demo' : 'Live Demo'}</span>
                 <ExternalLink
                   className="resume-project-external-icon"
                   aria-hidden="true"
@@ -60,7 +79,7 @@ function ProjectCard({
                 rel="noopener noreferrer"
               >
                 <Github aria-hidden="true" />
-                <span>Source Code</span>
+                <span>{approvedFrontend ? 'Source code' : 'Source Code'}</span>
               </a>
             )}
           </nav>
@@ -68,15 +87,17 @@ function ProjectCard({
       </header>
 
       <section className="resume-project-section">
-        <h3 className="resume-project-section-title">
-          Responsibilities
-        </h3>
+        {!approvedFrontend && (
+          <h3 className="resume-project-section-title">
+            Responsibilities
+          </h3>
+        )}
 
         <ul className="resume-project-responsibility-list">
           {project.responsibilities.map(
             (responsibility) => (
               <li key={responsibility}>
-                {responsibility}
+                {renderResponsibility(responsibility)}
               </li>
             ),
           )}
@@ -84,11 +105,17 @@ function ProjectCard({
       </section>
 
       <section className="resume-project-section resume-project-stack-section">
-        <h3 className="resume-project-section-title">
-          Tech Stack
-        </h3>
+        {!approvedFrontend && (
+          <h3 className="resume-project-section-title">
+            Tech Stack
+          </h3>
+        )}
 
-        {project.stackGroups ? (
+        {approvedFrontend ? (
+          <p className="resume-approved-tech-stack">
+            <strong>TECH STACK:</strong> {project.software.join(', ')}
+          </p>
+        ) : project.stackGroups ? (
           <div className="resume-project-stack-groups">
             {project.stackGroups.map((group) => (
               <div key={group.label}>
