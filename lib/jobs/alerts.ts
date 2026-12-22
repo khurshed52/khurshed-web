@@ -7,17 +7,16 @@ export function telegramAlertsConfigured() {
 }
 
 export function isTelegramAlertEligible(job: JobVacancy, now = Date.now()) {
-  if (!job.publishedAt) return false
-  const publishedAt = Date.parse(job.publishedAt)
-  const age = now - publishedAt
-  return Number.isFinite(publishedAt) && age >= 0 && age <= 24 * 60 * 60 * 1_000
+  if (job.publishedAt) return isWithin24Hours(job.publishedAt, now)
+  return Boolean(job.updatedAt && isWithin24Hours(job.updatedAt, now))
 }
 
 export function formatTelegramJobAlert(jobs: JobVacancy[]) {
   return jobs.map((job) => [
-    `New qualified vacancy: ${cleanText(job.company, 160)}`,
+    `${job.publishedAt ? 'New Job' : 'Recently Updated - Posting Date Unverified'}: ${cleanText(job.company, 160)}`,
     cleanText(job.title, 180), cleanText(job.location, 160) || 'Location not published',
-    `Posted: ${postedDateText(job.publishedAt)}`,
+    `Published: ${sourceDateText(job.publishedAt)}`,
+    `Source updated: ${sourceDateText(job.updatedAt)}`,
     `Matching skills: ${job.matchedSkills.length ? job.matchedSkills.join(', ') : 'Not specified'}`,
     `Salary: ${salaryText(job)}`, `CV: ${CV_LABELS[job.recommendedCV]}`, job.originalApplicationUrl,
   ].join('\n')).join('\n\n') + '\n\nDashboard: https://www.khurshedkhan.dev/uae-jobs'
@@ -58,9 +57,15 @@ async function sendTelegramMessage(token: string, chatId: string, text: string) 
 
 function wait(milliseconds: number) { return new Promise((resolve) => setTimeout(resolve, milliseconds)) }
 
-function postedDateText(publishedAt: string | null) {
-  if (!publishedAt) return 'Not published'
-  const date = new Date(publishedAt)
+function isWithin24Hours(value: string, now: number) {
+  const timestamp = Date.parse(value)
+  const age = now - timestamp
+  return Number.isFinite(timestamp) && age >= 0 && age <= 24 * 60 * 60 * 1_000
+}
+
+function sourceDateText(value: string | null) {
+  if (!value) return 'Not published'
+  const date = new Date(value)
   return Number.isNaN(date.getTime()) ? 'Not published' : new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(date)
 }
 

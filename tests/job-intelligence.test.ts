@@ -38,21 +38,24 @@ test('Telegram new-job alert includes required vacancy details', () => {
   const vacancy: JobVacancy = { ...base, id: 'alert-1', externalId: null, location: base.location ?? null, city: 'Abu Dhabi', workplaceType: 'on-site', employmentType: null, seniority: null, industry: null, requiredSkills: [], preferredSkills: [], requiredExperience: null, salaryMin: 20_000, salaryMax: 25_000, salaryCurrency: 'AED', salaryPeriod: 'month', verifiedRecruiterEmail: null, publishedAt: '2026-12-21T10:00:00Z', updatedAt: null, firstDiscoveredAt: now, lastVerifiedAt: null, closingDate: null, lastSyncedAt: now, vacancyStatus: 'active', matchScore: 90, matchClassification: 'excellent', matchedSkills: ['React.js', 'TypeScript'], missingMandatorySkills: [], missingOptionalSkills: [], matchExplanation: '', recommendedCV: 'senior-frontend', tailoringSuggestions: [], applicationStatus: 'new', applicationNotes: '', appliedAt: null, followUpAt: null, isBookmarked: false, isRead: false, sourceReferences: [], evidence: [], createdAt: now }
   const message = formatTelegramJobAlert([vacancy])
   assert.match(message, /Example Bank/)
-  assert.match(message, /Abu Dhabi, UAE\nPosted: 21 Dec 2026/)
+  assert.match(message, /New Job: Example Bank/)
+  assert.match(message, /Abu Dhabi, UAE\nPublished: 21 Dec 2026\nSource updated: Not published/)
   assert.match(message, /React\.js, TypeScript/)
   assert.match(message, /AED 20,000–25,000 month/)
   assert.match(message, /Senior Frontend Developer/)
   assert.match(message, /khurshedkhan\.dev\/uae-jobs/)
-  assert.match(formatTelegramJobAlert([{ ...vacancy, publishedAt: null }]), /Posted: Not published/)
+  assert.match(formatTelegramJobAlert([{ ...vacancy, publishedAt: null, updatedAt: '2026-12-22T10:00:00Z' }]), /Recently Updated - Posting Date Unverified: Example Bank[\s\S]*Published: Not published[\s\S]*Source updated: 22 Dec 2026/)
 })
 
-test('Telegram freshness uses only the original source posting date', () => {
+test('Telegram freshness uses only source publication and update dates', () => {
   const now = Date.parse('2026-12-22T12:00:00Z')
   const vacancy = { publishedAt: '2026-12-22T00:01:00Z', updatedAt: null } as JobVacancy
   assert.equal(isTelegramAlertEligible(vacancy, now), true)
   assert.equal(isTelegramAlertEligible({ ...vacancy, publishedAt: '2026-08-22T12:00:00Z' }, now), false)
   assert.equal(isTelegramAlertEligible({ ...vacancy, publishedAt: '2026-08-22T12:00:00Z', updatedAt: '2026-12-22T11:59:00Z' }, now), false)
-  assert.equal(isTelegramAlertEligible({ ...vacancy, publishedAt: null, updatedAt: '2026-12-22T11:59:00Z' }, now), false)
+  assert.equal(isTelegramAlertEligible({ ...vacancy, publishedAt: null, updatedAt: '2026-12-22T11:59:00Z' }, now), true)
+  assert.equal(isTelegramAlertEligible({ ...vacancy, publishedAt: null, updatedAt: '2026-08-22T12:00:00Z' }, now), false)
+  assert.equal(isTelegramAlertEligible({ ...vacancy, publishedAt: null, updatedAt: null, firstDiscoveredAt: '2026-12-22T11:59:00Z', lastVerifiedAt: '2026-12-22T11:59:00Z', lastSyncedAt: '2026-12-22T11:59:00Z' }, now), false)
 })
 
 test('validates dates without inventing unavailable timestamps', () => {
