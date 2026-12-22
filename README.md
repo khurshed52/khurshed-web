@@ -98,3 +98,7 @@ additional environment configuration.
 
 Open to Senior Frontend, Full-Stack, and Lead Developer
 opportunities.
+# Khurshed Khan Portfolio
+
+The existing portfolio includes a private AI Job Intelligence dashboard at `/jobs`. Setup, provider configuration, security, scheduling and deployment details are documented in [docs/job-intelligence.md](docs/job-intelligence.md).
+

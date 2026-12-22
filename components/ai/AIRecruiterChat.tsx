@@ -273,6 +273,10 @@ async function sendQuestion(message: string) {
     return null;
   }
 
+  if (pathname.startsWith('/jobs') || pathname.startsWith('/uae-jobs')) {
+    return null;
+  }
+
   return (
     <>
     <div className="ai-recruiter-widget"> 

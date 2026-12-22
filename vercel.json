@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "uae-job-sync": {
+      "path": "/api/jobs/cron",
+      "schedule": "*/15 * * * *",
+      "requestMethod": "GET"
+    }
+  }
+}
+
