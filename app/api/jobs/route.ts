@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { assertSameOrigin, isJobDashboardAuthenticated } from '@/lib/jobs/auth'
 import { createJobRepository } from '@/lib/jobs/repository'
+import { isRelevantVacancy } from '@/lib/jobs/matching'
 import { isApplicationStatus, cleanText, nullableDate } from '@/lib/jobs/validation'
 
 export const dynamic = 'force-dynamic'
@@ -9,7 +10,9 @@ export async function GET() {
   try {
     const repository = createJobRepository()
     const [jobs, sync, settings] = await Promise.all([repository.list(), repository.getSyncRun(), repository.getSettings()])
-    const publicJobs = jobs.map(({ applicationNotes: _notes, appliedAt: _applied, followUpAt: _followUp, applicationStatus: _status, isBookmarked: _bookmarked, isRead: _read, ...job }) => ({ ...job, descriptionSummary: cleanText(job.descriptionSummary, 3_000) }))
+    const publicJobs = jobs
+      .filter(isRelevantVacancy)
+      .map(({ applicationNotes: _notes, appliedAt: _applied, followUpAt: _followUp, applicationStatus: _status, isBookmarked: _bookmarked, isRead: _read, ...job }) => ({ ...job, descriptionSummary: cleanText(job.descriptionSummary, 3_000) }))
     return Response.json({ jobs: publicJobs, sync, settings }, { headers: { 'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0', Pragma: 'no-cache', Expires: '0' } })
   } catch (error) { return Response.json({ error: error instanceof Error ? error.message : 'Storage unavailable' }, { status: 503 }) }
 }
