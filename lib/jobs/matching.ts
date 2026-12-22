@@ -6,7 +6,7 @@ const BACKEND = ['node', 'express', 'postgres', 'prisma', 'redis', 'api', 'webso
 const AI = ['ai', 'gemini', 'llm', 'rag', 'pgvector', 'embedding', 'agentic']
 const DOMAIN = ['fintech', 'forex', 'cfd', 'trading', 'bank', 'payment', 'kyc', 'government', 'enterprise']
 const TARGET_ROLE_TITLES = ['frontend', 'front-end', 'full stack', 'full-stack', 'backend', 'back-end', 'web developer', 'software engineer', 'software developer', 'application developer', 'react developer', 'angular developer', 'next.js developer', 'node.js developer', 'ai engineer', 'artificial intelligence engineer', 'solutions architect', 'software architect']
-const EXCLUDED = ['junior', 'intern', 'graduate', 'mid ', '.net', ' java ', 'ios developer', 'android developer', 'mobile', 'ionic', 'outsystems', 'sitecore', 'data scientist', 'devops engineer', 'graphic designer', '3d artist', 'sports scientist', 'driver', 'strategy & operations', 'embedded', 'infrastructure engineer', 'robotics', 'research engineer', 'machine learning engineer']
+const EXCLUDED = ['junior', 'intern', 'graduate', 'mid ', '.net', ' java ', 'react native', 'ios developer', 'android developer', 'mobile', 'ionic', 'outsystems', 'sitecore', 'data scientist', 'devops engineer', 'graphic designer', '3d artist', 'sports scientist', 'driver', 'strategy & operations', 'embedded', 'infrastructure engineer', 'robotics', 'research engineer', 'machine learning engineer']
 
 function includesAny(text: string, terms: readonly string[]) { return terms.some((term) => text.includes(term)) }
 function normalizedSkills(job: ProviderJob) { return `${job.title} ${job.descriptionSummary} ${(job.requiredSkills ?? []).join(' ')} ${(job.preferredSkills ?? []).join(' ')}`.toLowerCase() }

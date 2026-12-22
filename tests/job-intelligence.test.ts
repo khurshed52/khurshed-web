@@ -95,6 +95,7 @@ test('backend-heavy roles cannot be excellent matches from shared keywords alone
 test('filters junior and unrelated vacancies', () => {
   assert.equal(isRelevantVacancy(base), true)
   assert.equal(isRelevantVacancy({ ...base, title: 'Junior React Internship' }), false)
+  assert.equal(isRelevantVacancy({ ...base, title: 'Senior Frontend React Native Developer' }), false)
   assert.equal(isRelevantVacancy({ ...base, title: 'Senior Graphic Designer' }), false)
   assert.equal(isRelevantVacancy({ ...base, title: 'Personal Driver to the Founder' }), false)
 })
